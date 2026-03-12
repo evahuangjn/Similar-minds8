@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Similar Minds</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #6b6b6b;
+      --line: #e5e2db;
+      --accent: #1f1f1f;
+      --soft: #faf8f3;
+      --highlight: #efe8db;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 16px;
+      font-size: 20px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button, .file-label {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .btn-dark {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-light, .file-label {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    button:hover, .file-label:hover { opacity: 0.92; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid.full > div,
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .preview {
+      border: 1px dashed var(--line);
+      background: var(--soft);
+      border-radius: 18px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .preview img {
+      max-height: 320px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .wine-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .wine-item {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+    }
+
+    .wine-thumb {
+      width: 120px;
+      height: 120px;
+      border-radius: 14px;
+      background: #ece8df;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .wine-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .meta-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .meta-box small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-note {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .summary-box {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 10px 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .danger {
+      background: #fff;
+      color: #7c2d12;
+      border: 1px solid #fed7aa;
+    }
+
+    input[type="file"] { display: none; }
+
+    .session-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .session-item {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      cursor: pointer;
+    }
+
+    .session-item.active {
+      background: var(--highlight);
+      border-color: #d9ccb6;
+    }
+
+    .session-item h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .session-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .session-item .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .form-grid, .summary-grid, .meta-grid { grid-template-columns: 1fr; }
+      .wine-item { grid-template-columns: 1fr; }
+      .wine-thumb { width: 100%; height: 180px; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .wrap { max-width: none; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero no-print">
+      <div>
+        <h1>Similar Minds</h1>
+        <p>Blind tasting companion with saved sessions, wine photos, technical info, and summary reports.</p>
+      </div>
+      <div class="actions">
+        <button class="btn-dark" onclick="createNewSession()">+ New Session</button>
+        <button class="btn-light" onclick="exportSummaryPDF()">Export Session PDF</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="card no-print">
+        <h2>Sessions</h2>
+        <div class="sub">Your sessions are saved in this browser. Click one to open it.</div>
+        <div class="actions" style="margin-bottom: 12px;">
+          <button class="btn-dark btn-small" onclick="createNewSession()">+ New Session</button>
+        </div>
+        <div id="sessionList" class="session-list"></div>
+      </aside>
+
+      <main>
+        <div class="grid">
+          <div>
+            <div class="card">
+              <div class="toolbar">
+                <div>
+                  <h2>Session Info</h2>
+                  <div class="sub">Edit the current tasting session here.</div>
+                </div>
+                <button class="danger btn-small no-print" onclick="deleteCurrentSession()">Delete Session</button>
+              </div>
+              <div class="form-grid">
+                <div>
+                  <label for="sessionTitle">Theme</label>
+                  <input id="sessionTitle" placeholder="Riesling Blind Tasting" />
+                </div>
+                <div>
+                  <label for="sessionVenue">Location</label>
+                  <input id="sessionVenue" placeholder="Niagara" />
+                </div>
+                <div>
+                  <label for="sessionDate">Date</label>
+                  <input id="sessionDate" placeholder="March 10, 2026" />
+                </div>
+                <div>
+                  <label for="sessionTime">Time</label>
+                  <input id="sessionTime" placeholder="6:00 PM" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card no-print">
+              <div class="toolbar">
+                <div>
+                  <h2 style="margin-bottom:6px;">Add Wine</h2>
+                  <div class="sub">Upload a label photo, then fill or edit the main details.</div>
+                </div>
+              </div>
+
+              <div class="preview" id="imagePreview">No wine photo yet</div>
+              <div class="actions" style="margin-bottom:14px;">
+                <label class="file-label" for="wineImage">Upload Wine Photo</label>
+                <input id="wineImage" type="file" accept="image/*" onchange="handleImageUpload(event)" />
+                
+                
+              </div>
+
+              <div class="form-grid">
+                <div>
+                  <label for="producer">Producer</label>
+                  <input id="producer" placeholder="Frank John" />
+                </div>
+                <div>
+                  <label for="wineName">Wine</label>
+                  <input id="wineName" placeholder="Buntsandstein Riesling" />
+                </div>
+                <div>
+                  <label for="vintage">Vintage</label>
+                  <input id="vintage" placeholder="2018" />
+                </div>
+                <div>
+                  <label for="region">Region</label>
+                  <input id="region" placeholder="Pfalz, Germany" />
+                </div>
+                <div>
+                  <label for="alcohol">Alcohol</label>
+                  <input id="alcohol" placeholder="11.5%" />
+                </div>
+                <div>
+                  <label for="style">Style</label>
+                  <input id="style" placeholder="Dry" />
+                </div>
+                <div class="full">
+                  <label for="vineGrowing">Vine Growing</label>
+                  <textarea id="vineGrowing" placeholder="Climate, soil, vineyard practices, harvest method"></textarea>
+                </div>
+                <div class="full">
+                  <label for="winemaking">Winemaking</label>
+                  <textarea id="winemaking" placeholder="Fermentation, vessel, lees aging, MLF, intervention level"></textarea>
+                </div>
+                <div class="full">
+                  <label for="tastingNotes">Tasting Notes</label>
+                  <textarea id="tastingNotes" placeholder="Appearance, nose, palate, conclusion"></textarea>
+                </div>
+              </div>
+
+              <div class="actions" style="margin-top:14px;">
+                <button class="btn-dark" onclick="addWine()">Add Wine</button>
+                <button class="btn-light" onclick="clearWineForm()">Clear Form</button>
+              </div>
+              <p class="hint" style="margin-top:12px;"></p>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h2>Session Summary</h2>
+              <div class="sub">This updates automatically and is saved with each session.</div>
+              <div id="sessionSummaryTop"></div>
+              <div class="summary-grid">
+                <div class="summary-box">
+                  <small>Total Wines</small>
+                  <div id="sumCount" style="font-size:24px; font-weight:700; margin-top:6px;">0</div>
+                </div>
+                <div class="summary-box">
+                  <small>Location</small>
+                  <div id="sumLocation" style="font-size:18px; font-weight:600; margin-top:6px;">—</div>
+                </div>
+                <div class="summary-box">
+                  <small>Theme</small>
+                  <div id="sumTheme" style="font-size:18px; font-weight:600; margin-top:6px;">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="toolbar">
+                <h2 style="margin:0;">Wine List</h2>
+                <button class="danger no-print btn-small" onclick="clearAllWines()">Clear All Wines</button>
+              </div>
+              <div id="wineList" class="wine-list">
+                <div class="empty">No wines added yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'similar-minds-sessions-v1';
+    const ACTIVE_SESSION_KEY = 'similar-minds-active-session-v1';
+
+    let sessions = [];
+    let activeSessionId = null;
+    let currentImageData = '';
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function uid() {
+      return Date.now().toString() + Math.random().toString(36).slice(2, 8);
+    }
+
+    function defaultSession() {
+      return {
+        id: uid(),
+        title: 'Untitled Session',
+        venue: '',
+        date: '',
+        time: '',
+        wines: [],
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function loadData() {
+      const savedSessions = localStorage.getItem(STORAGE_KEY);
+      const savedActiveId = localStorage.getItem(ACTIVE_SESSION_KEY);
+
+      sessions = savedSessions ? JSON.parse(savedSessions) : [];
+
+      if (!sessions.length) {
+        const first = defaultSession();
+        sessions = [first];
+        activeSessionId = first.id;
+        saveData();
+      } else {
+        const found = sessions.find(s => s.id === savedActiveId);
+        activeSessionId = found ? found.id : sessions[0].id;
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+      localStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId);
+    }
+
+    function getActiveSession() {
+      return sessions.find(s => s.id === activeSessionId);
+    }
+
+    function createNewSession() {
+      const s = defaultSession();
+      sessions.unshift(s);
+      activeSessionId = s.id;
+      saveData();
+      loadSessionIntoForm();
+      render();
+    }
+
+    function switchSession(id) {
+      activeSessionId = id;
+      saveData();
+      loadSessionIntoForm();
+      render();
+    }
+
+    function deleteCurrentSession() {
+      if (sessions.length === 1) {
+        alert('You need to keep at least one session.');
+        return;
+      }
+      if (!confirm('Delete this session and all of its wines?')) return;
+      sessions = sessions.filter(s => s.id !== activeSessionId);
+      activeSessionId = sessions[0].id;
+      saveData();
+      loadSessionIntoForm();
+      render();
+    }
+
+    function updateSessionFromForm() {
+      const session = getActiveSession();
+      if (!session) return;
+      session.title = el('sessionTitle').value.trim() || 'Untitled Session';
+      session.venue = el('sessionVenue').value.trim();
+      session.date = el('sessionDate').value.trim();
+      session.time = el('sessionTime').value.trim();
+      saveData();
+      render();
+    }
+
+    function loadSessionIntoForm() {
+      const session = getActiveSession();
+      if (!session) return;
+      el('sessionTitle').value = session.title || '';
+      el('sessionVenue').value = session.venue || '';
+      el('sessionDate').value = session.date || '';
+      el('sessionTime').value = session.time || '';
+      clearWineForm();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentImageData = e.target.result;
+        el('imagePreview').innerHTML = `<img src="${currentImageData}" alt="Wine photo preview">`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    
+
+    function addWine() {
+      const session = getActiveSession();
+      if (!session) return;
+
+      const wine = {
+        id: uid(),
+        producer: el('producer').value.trim(),
+        name: el('wineName').value.trim(),
+        vintage: el('vintage').value.trim(),
+        region: el('region').value.trim(),
+        alcohol: el('alcohol').value.trim(),
+        style: el('style').value.trim(),
+        vineGrowing: el('vineGrowing').value.trim(),
+        winemaking: el('winemaking').value.trim(),
+        tastingNotes: el('tastingNotes').value.trim(),
+        image: currentImageData
+      };
+
+      if (!wine.producer && !wine.name) {
+        alert('Please add at least a producer or wine name.');
+        return;
+      }
+
+      session.wines.push(wine);
+      saveData();
+      render();
+      clearWineForm();
+    }
+
+    function clearWineForm() {
+      ['producer','wineName','vintage','region','alcohol','style','vineGrowing','winemaking','tastingNotes','wineImage'].forEach(id => {
+        el(id).value = '';
+      });
+      currentImageData = '';
+      el('imagePreview').innerHTML = 'No wine photo yet';
+    }
+
+    function clearAllWines() {
+      const session = getActiveSession();
+      if (!session) return;
+      if (!confirm('Clear all wines from this session?')) return;
+      session.wines = [];
+      saveData();
+      render();
+    }
+
+    
+    function removeWine(wineId) {
+      const session = getActiveSession();
+      if (!session) return;
+      session.wines = session.wines.filter(w => w.id !== wineId);
+      saveData();
+      render();
+    }
+
+    function renderSessionList() {
+      const list = el('sessionList');
+      if (!sessions.length) {
+        list.innerHTML = '<div class="empty">No sessions yet.</div>';
+        return;
+      }
+      list.innerHTML = sessions.map(s => `
+        <div class="session-item ${s.id === activeSessionId ? 'active' : ''}" onclick="switchSession('${s.id}')">
+          <h4>${escapeHtml(s.title || 'Untitled Session')}</h4>
+          <p>${escapeHtml(s.venue || 'No location')} · ${escapeHtml(s.date || 'No date')}</p>
+          <div class="row">
+            <span style="color:var(--muted); font-size:12px;">${s.wines.length} wine${s.wines.length === 1 ? '' : 's'}</span>
+            <span style="color:var(--muted); font-size:12px;">${escapeHtml(s.time || '')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function render() {
+      const session = getActiveSession();
+      if (!session) return;
+
+      el('sumCount').textContent = session.wines.length;
+      el('sumLocation').textContent = session.venue || '—';
+      el('sumTheme').textContent = session.title || '—';
+      el('sessionSummaryTop').innerHTML = `
+        <div class="section-note" style="margin-bottom:14px;">
+          <strong>${escapeHtml(session.title || 'Untitled Session')}</strong><br>
+          <span style="color: var(--muted);">${escapeHtml(session.venue || '—')} · ${escapeHtml(session.date || '—')} · ${escapeHtml(session.time || '—')}</span>
+        </div>
+      `;
+
+      const wineList = el('wineList');
+      if (!session.wines.length) {
+        wineList.innerHTML = '<div class="empty">No wines added yet.</div>';
+      } else {
+        wineList.innerHTML = session.wines.map((w, i) => `
+          <div class="wine-item">
+            <div class="wine-thumb">${w.image ? `<img src="${w.image}" alt="Wine photo">` : 'No photo'}</div>
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:10px; align-items:start; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:18px; font-weight:700;">${escapeHtml(w.producer)} ${escapeHtml(w.name)}</div>
+                  <div style="color:var(--muted); margin-top:4px;">Wine #${i + 1}</div>
+                </div>
+                <button class="btn-light no-print btn-small" onclick="removeWine('${w.id}')">Remove</button>
+              </div>
+
+              <div class="meta-grid">
+                <div class="meta-box"><small>Vintage</small><strong>${escapeHtml(w.vintage || '—')}</strong></div>
+                <div class="meta-box"><small>Alcohol</small><strong>${escapeHtml(w.alcohol || '—')}</strong></div>
+                <div class="meta-box"><small>Style</small><strong>${escapeHtml(w.style || '—')}</strong></div>
+              </div>
+
+              <div class="section-note"><strong>Region:</strong> ${escapeHtml(w.region || '—')}</div>
+              <div class="section-note"><strong>Vine Growing:</strong> ${escapeHtml(w.vineGrowing || '—')}</div>
+              <div class="section-note"><strong>Winemaking:</strong> ${escapeHtml(w.winemaking || '—')}</div>
+              <div class="section-note"><strong>Tasting Notes:</strong> ${escapeHtml(w.tastingNotes || '—')}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderSessionList();
+    }
+
+    function exportSummaryPDF() {
+      window.print();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    ['sessionTitle','sessionVenue','sessionDate','sessionTime'].forEach(id => {
+      el(id).addEventListener('input', updateSessionFromForm);
+    });
+
+    loadData();
+    loadSessionIntoForm();
+    render();
+  </script>
+</body>
+</html>
